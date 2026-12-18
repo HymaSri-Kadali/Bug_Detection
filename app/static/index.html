@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>CodeReview — Code Review & Bug Detection</title>
+  <link rel="stylesheet" href="/static/style.css?v=3.0.0">
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo" aria-hidden="true">⌘</div><div><b>CodeReview</b><small>AI-powered code review &amp; bug detection</small></div></div>
+  <div class="status"><span></span> Static analysis + Gemini AI</div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">CODE QUALITY · STATIC ANALYSIS · AI REVIEW</div>
+    <h1>Find bugs before<br><em>they find you.</em></h1>
+    <p>Review source code, inspect actionable findings, and evaluate proposed corrections with the checks available for each language.</p>
+  </section>
+  <section class="workspace">
+    <div class="tabs"><button class="tab active" data-tab="paste">Write or paste code</button><button class="tab" data-tab="upload">Upload files / ZIP</button></div>
+    <div id="pastePanel" class="panel">
+      <div class="toolbar"><div><label for="language">Language (optional)</label><select id="language"><option value="">Auto-detect language</option><option>C</option><option>C++</option><option>CSS</option><option>F#</option><option>Fortran</option><option>Go</option><option>HTML</option><option>Java</option><option>JavaScript</option><option>Kotlin</option><option>PHP</option><option>Pascal</option><option>Perl</option><option>Python</option><option>R</option><option>Ruby</option><option>SQL</option><option>TypeScript</option><option>C#</option><option>Rust</option></select></div><span class="editor-tip">Line numbers · syntax highlighting · resizable editor</span></div>
+      <div class="editor-shell" id="editorShell">
+        <div class="line-gutter" id="lineNumbers" aria-hidden="true">1</div>
+        <div class="editor-stage">
+          <pre class="syntax-layer" aria-hidden="true"><code id="highlightedCode"></code></pre>
+          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Source code editor" placeholder="Write or paste your source code here..."></textarea>
+        </div>
+      </div>
+      <div class="actions"><span class="hint">Source code is analyzed as text and is not executed. Gemini review runs when configured.</span><button id="analyzeBtn" class="primary">Analyze code <b>→</b></button></div>
+    </div>
+    <div id="uploadPanel" class="panel hidden">
+      <div id="dropzone" class="dropzone"><div class="uploadicon">↑</div><h3>Drop source files or a ZIP here</h3><p>or choose files from your computer</p><input id="files" type="file" multiple accept=".c,.h,.cc,.cpp,.cxx,.hpp,.css,.fs,.fsi,.fsx,.f,.for,.f90,.f95,.f03,.go,.html,.htm,.java,.js,.mjs,.cjs,.kt,.kts,.php,.pas,.pp,.pl,.pm,.py,.pyw,.r,.R,.rb,.sql,.ts,.tsx,.cs,.rs,.zip"><button class="secondary" id="chooseFiles">Choose files</button><small>Source files and ZIP archives · Up to 8 MB total</small><div id="uploadSelection" class="upload-selection" aria-live="polite">No files selected.</div></div>
+      <div class="upload-action"><button id="uploadBtn" class="primary" disabled>Analyze uploaded files →</button></div><div id="uploadStatus" class="upload-status" aria-live="polite"></div>
+    </div>
+  </section>
+  <section id="results" class="results hidden"><div class="resulthead"><div><div class="eyebrow">REVIEW RESULTS</div><h2>Analysis summary</h2></div></div><div id="summary" class="summary"></div><div id="fileResults"></div></section>
+  <footer><b>CodeReview Platform</b><span>Owner-managed Gemini API key · Static analysis + AI review · Source is not executed. Review proprietary code before enabling external AI review.</span></footer>
+</main>
+<script src="/static/app.js?v=3.0.0"></script>
+</body>
+</html>
